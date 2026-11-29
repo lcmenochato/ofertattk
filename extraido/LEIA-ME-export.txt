@@ -1,0 +1,14 @@
+Funil TikTok (gate de idade + funil completo) — SEM integração PagPix/backend.
+
+Inclui:
+- age-gate/ → só verificação de 18+ (ajuste FUNNEL_ORIGIN em js/funnel-config.js)
+- funnel-site/ → quiz, VSL, checkout, pix, upsells (HTML estático)
+
+NÃO inclui:
+- pasta api/ (gerar-pix, webhook, PagPix Hub)
+- chaves .env
+- node_modules
+
+O checkout/up1/up2 ainda chamam /api/gerar-pix no front — seu amigo precisa plugar o gateway dele ou remover essas chamadas.
+
+Deploy: subir age-gate e funnel-site em dois projetos (ex.: Vercel/Netlify) ou servir com `npx serve`.
