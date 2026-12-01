@@ -10,9 +10,6 @@
     },
     "api/consultar-pix.js": {
       "maxDuration": 15
-    },
-    "api/webhook-pagpix.js": {
-      "maxDuration": 15
     }
   }
 }
