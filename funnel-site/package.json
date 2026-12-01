@@ -1,0 +1,7 @@
+{
+  "name": "deeolhoo-funnel",
+  "private": true,
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}

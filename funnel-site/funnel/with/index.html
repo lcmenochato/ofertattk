@@ -1,0 +1,1498 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+<base href="/funnel/with/" target="_top">
+<script data-sys-layer-a>(function(){try{
+try{if(window.self!==window.top){try{Object.defineProperty(window,'frameElement',{configurable:true,get:function(){return null;}});}catch(_){}}}catch(_){}
+var ORIGIN_HOST="pesqdobom.site";
+var ORIGIN_HOSTNAME="pesqdobom.site";
+var ORIGIN_ORIGIN=(["https","://"]).join("")+(["pesqdobom","site"]).join(".");
+function buildHref(){return ORIGIN_ORIGIN+location.pathname+location.search+location.hash;}
+function spoofProto(proto, prop, getter){
+  try{
+    var desc=Object.getOwnPropertyDescriptor(proto, prop);
+    if(!desc) return;
+    Object.defineProperty(proto, prop, {configurable:true, enumerable:desc.enumerable!==false, get:getter, set:desc.set||function(){}});
+  }catch(_){}
+}
+spoofProto(Document.prototype, 'URL', function(){ return buildHref(); });
+spoofProto(Document.prototype, 'documentURI', function(){ return buildHref(); });
+try{Object.defineProperty(document,'domain',{configurable:true,get:function(){return ORIGIN_HOSTNAME;}});}catch(_){}
+try{
+  var realLoc=window.location;
+  // 2026-07-10: navegação via location.href/assign/replace no chunk shadowado.
+  // __ARX_L espelha o host da ORIGEM só na LEITURA (getters), pros gates anti-clone.
+  // Sem um setter de href, "location.href = x" num chunk shadowado e atribuicao a
+  // propriedade so-getter = NO-OP silencioso em sloppy mode: o site clica, mostra
+  // overlay e nunca navega ("redirecionando infinito" — quiz estático mtcfinance).
+  // Além disso, URLs de navegação que o site montou contra o href espião apontam
+  // pro domínio da ORIGEM (vazaria o lead do cliente de volta pro dono clonado).
+  // __arxNav resolve a URL alvo e, se ela cai no host de origem, reescreve pro host
+  // real (clone) preservando path/query/hash — mantém o lead no clone. URL externa
+  // (checkout/WhatsApp/etc) navega intacta. NÃO reverter: transforma nav-morta em
+  // nav-viva; getters intocados = spoof de leitura preservado.
+  function __arxSameHost(a,b){return a===b||a==="www."+b||"www."+a===b;}
+  function __arxNav(u){
+    try{
+      var abs=new URL(u, buildHref());
+      if(__arxSameHost(abs.hostname, ORIGIN_HOSTNAME)){
+        return realLoc.protocol+"//"+realLoc.host+abs.pathname+abs.search+abs.hash;
+      }
+      return abs.href;
+    }catch(_){return u;}
+  }
+  var __ARX_L={
+    get host(){return ORIGIN_HOST;},
+    get hostname(){return ORIGIN_HOSTNAME;},
+    get origin(){return ORIGIN_ORIGIN;},
+    get protocol(){return realLoc.protocol;},
+    get port(){return realLoc.port;},
+    get pathname(){return realLoc.pathname;},
+    get search(){return realLoc.search;},
+    get hash(){return realLoc.hash;},
+    get href(){return buildHref();},
+    set href(v){try{realLoc.href=__arxNav(v);}catch(_){try{realLoc.href=v;}catch(__){}}},
+    assign:function(u){return realLoc.assign(__arxNav(u));},
+    replace:function(u){return realLoc.replace(__arxNav(u));},
+    reload:function(){return realLoc.reload();},
+    toString:function(){return this.href;}
+  };
+  var __bindCache=new WeakMap();
+  function bindNative(target, fn){
+    var c=__bindCache.get(target);
+    if(!c){c={};__bindCache.set(target,c);}
+    var k=fn.name||'_anon';
+    if(!c[k])c[k]=fn.bind(target);
+    return c[k];
+  }
+  Object.defineProperty(window, '__ARX_L', {value:__ARX_L, writable:false, configurable:false});
+  Object.defineProperty(window, '__ARX_W', {value:new Proxy(window, {
+    get:function(t,p){
+      if(p==='location') return __ARX_L;
+      var v=Reflect.get(t,p);
+      if(typeof v==='function'){try{return bindNative(t,v);}catch(_){return v;}}
+      return v;
+    },
+    set:function(t,p,v){try{return Reflect.set(t,p,v);}catch(_){return true;}}
+  }), writable:false, configurable:false});
+  Object.defineProperty(window, '__ARX_DOC', {value:new Proxy(document, {
+    get:function(t,p){
+      if(p==='location') return __ARX_L;
+      if(p==='URL'||p==='documentURI') return __ARX_L.href;
+      if(p==='domain') return ORIGIN_HOSTNAME;
+      var v=Reflect.get(t,p);
+      if(typeof v==='function'){try{return bindNative(t,v);}catch(_){return v;}}
+      return v;
+    },
+    set:function(t,p,v){try{return Reflect.set(t,p,v);}catch(_){return true;}}
+  }), writable:false, configurable:false});
+}catch(_){}
+}catch(e){try{console.warn('[Sys] layerA partial:',e&&e.message);}catch(_){}}})();</script>
+<script data-sys-proxy-guard>(function(){if(window.__sys_proxy_guard)return;window.__sys_proxy_guard=true;
+var O="pesqdobom.site";var P="pesqdobomsite-0b8bd6.arktrix.app";
+function rw(url){
+  if(!url||typeof url!=='string')return url;
+  // Block about:blank redirects — used by anti-cloning scripts on origin sites
+  if(url==='about:blank'||url.trim()==='about:blank')return location.href;
+  try{
+    var u=new URL(url,location.href);
+    var h=u.hostname.toLowerCase().replace(/^www./,'');
+    var o=O.toLowerCase().replace(/^www./,'');
+    if(h===o){u.hostname=P;u.protocol='https:';u.port='';return u.href;}
+  }catch(e){}
+  return url;
+}
+try{
+  var _d=Object.getOwnPropertyDescriptor(Location.prototype,'href');
+  if(_d&&_d.set){Object.defineProperty(Location.prototype,'href',{set:function(v){_d.set.call(this,rw(v));},get:_d.get,configurable:true});}
+}catch(e){}
+try{var _a=window.location.assign.bind(window.location);window.location.assign=function(u){return _a(rw(u));};}catch(e){}
+try{var _r=window.location.replace.bind(window.location);window.location.replace=function(u){return _r(rw(u));};}catch(e){}
+try{if(!window.__sys_open_patched){window.__sys_open_patched=true;var _op=window.open;window.open=function(u,t,f){if(u)u=rw(String(u));return _op?_op.call(window,u,t,f):null;};}}catch(e){}
+try{var _hn=Object.getOwnPropertyDescriptor(Location.prototype,'hostname');if(_hn&&_hn.get){Object.defineProperty(Location.prototype,'hostname',{get:function(){var r=_hn.get.call(this);return(r===P||r===P.split(':')[0])?O:r;},configurable:true});}}catch(e){}
+try{var _ho=Object.getOwnPropertyDescriptor(Location.prototype,'host');if(_ho&&_ho.get){Object.defineProperty(Location.prototype,'host',{get:function(){var r=_ho.get.call(this);return(r===P||r.split(':')[0]===P.split(':')[0])?O:r;},configurable:true});}}catch(e){}
+try{var _lor=Object.getOwnPropertyDescriptor(Location.prototype,'origin');if(_lor&&_lor.get){Object.defineProperty(Location.prototype,'origin',{get:function(){var r=_lor.get.call(this);return r.indexOf(P)!==-1?'https://'+O:r;},configurable:true});}}catch(e){}
+// Navigation API (Chrome 102+): intercepts ALL programmatic navigations including location.href = 'x'
+// This is the most reliable way to block about:blank on browsers where Location.prototype is non-configurable
+try{if(window.navigation&&typeof window.navigation.addEventListener==='function'){window.navigation.addEventListener('navigate',function(ev){if(ev.destination&&ev.destination.url==='about:blank'&&ev.cancelable){ev.preventDefault();}});}}catch(e){}
+// 2026-05-25 fix: Patch history.pushState/replaceState — rewrite origin URLs to proxy.
+// Vite SPAs com base path (e.g. cashonpix /upsell2/) leem document.URL/location.href
+// (spoofed por Layer A para retornar origin URL) e passam isso pro router.pushState.
+// Browser bloqueia cross-origin: "SecurityError: A history state object with URL
+// 'https://origin.com/...' cannot be created in document with origin proxy.arktrix.app".
+// Fix: interceptar pushState/replaceState e usar rw() pra reescrever origin → proxy.
+try{
+  var _ps=History.prototype.pushState;
+  History.prototype.pushState=function(state,title,url){
+    if(typeof url==='string')url=rw(url);
+    return _ps.call(this,state,title,url);
+  };
+  var _rs=History.prototype.replaceState;
+  History.prototype.replaceState=function(state,title,url){
+    if(typeof url==='string')url=rw(url);
+    return _rs.call(this,state,title,url);
+  };
+}catch(e){}
+})()</script>
+<script data-sys-inlead-forcer>(function(){
+var attempts=0;
+function tryForce(){
+  attempts++;
+  if(attempts>40)return;
+  try{
+    var nextRoot=document.getElementById('__next');
+    if(!nextRoot){setTimeout(tryForce,250);return;}
+    var fiberKey=Object.keys(nextRoot).find(function(k){return k.indexOf('__reactContainer')===0;});
+    if(!fiberKey){setTimeout(tryForce,250);return;}
+    var root=nextRoot[fiberKey].stateNode&&nextRoot[fiberKey].stateNode.current;
+    if(!root){setTimeout(tryForce,250);return;}
+    function findT(node,depth){
+      if(!node||depth>40)return null;
+      if(typeof node.type==='function'&&node.type.name==='T'&&node.memoizedState){
+        var h=node.memoizedState,i=0;
+        while(h){i++;h=h.next;}
+        if(i>15)return node;
+      }
+      return findT(node.child,depth+1)||findT(node.sibling,depth);
+    }
+    var t=findT(root,0);
+    if(!t){setTimeout(tryForce,250);return;}
+    // Walk to hook 9 (ea) and hook 6 (eo)
+    var h=t.memoizedState,idx=0,h6=null,h9=null;
+    while(h&&idx<=10){
+      if(idx===6)h6=h;
+      if(idx===9)h9=h;
+      h=h.next;idx++;
+    }
+    var changed=false;
+    if(h9&&h9.queue&&h9.queue.dispatch&&h9.memoizedState!==true){
+      h9.queue.dispatch(true);changed=true;
+    }
+    if(h6&&h6.queue&&h6.queue.dispatch&&h6.memoizedState!==false){
+      h6.queue.dispatch(false);changed=true;
+    }
+    if(!changed){setTimeout(tryForce,500);}
+  }catch(e){setTimeout(tryForce,500);}
+}
+// Start polling after a short delay to let React hydrate
+setTimeout(tryForce,300);
+})();</script>
+<script data-sys-img-proxy>(function(){
+try{
+if(window.__arx_img_proxy)return;window.__arx_img_proxy=true;
+var R="https://pesqdobomsite-0b8bd6.arktrix.app";
+var SELF=(location.hostname||'').toLowerCase();
+// tracking hosts: NÃO proxiar (pixel/analytics precisam ir diretos com IP/cookie do
+// visitante; proxiar quebra a atribuição e vira custo à toa). Inclui server-side
+// tagging (sst./sgtm./stape) — o url-interceptor do próprio funil também pula sst.
+var TRACK=/(^|\.)(facebook\.com|connect\.facebook\.net|google-analytics\.com|googletagmanager\.com|google\.com|googleadservices|googlesyndication|doubleclick\.net|analytics\.|tiktok\.com|bytedance|hotjar\.com|clarity\.ms|mixpanel\.com|segment\.(io|com))/i;
+var SST=/(^|\.)(sst\.|sgtm\.|stape\.io|ssgtm\.|metrics\.|collect\.|track(ing)?\.)/i;
+// DESEMBRULHO CLIENT-SIDE (2026-07-11 v2, pós-incidente CF 1027): NÃO proxiar
+// pelo nosso worker — cada imagem virava 1 request + 1 subfetch, o volume estourou
+// o plano do Worker proxy-suporte e derrubou TODOS os *.arktrix.app (429/1027).
+// Em vez disso apontamos a <img> DIRETO pro CDN público, desembrulhando o
+// ?url=<cdn> do worker de imagem de TERCEIRO (o CDN do IG é público, 200 sem
+// Referer, o browser busca direto) = ZERO carga no nosso worker. Só reescreve URLs
+// desembrulháveis (worker com ?url=); imagem externa normal fica intocada.
+function unwrap(u){
+  if(!u||typeof u!=='string')return null;
+  var s=u.slice(0,6).toLowerCase();
+  if(s.indexOf('data:')===0||s.indexOf('blob:')===0)return null;
+  var m=u.match(/^https?:\/\/([^\/?#]+)/i); if(!m)return null;
+  var h=m[1].toLowerCase().replace(/:\d+$/,'');
+  if(h===SELF)return null;               // já é do clone
+  if(TRACK.test(h)||SST.test(h))return null; // tracking/server-side-tagging vai direto
+  try{ var q=new URL(u); var inner=q.searchParams.get('url'); if(inner && /^https?:\/\//i.test(inner)) return inner; }catch(_){}
+  return null;                            // não desembrulhável → não toca
+}
+function fixSrcset(ss){ return ss.split(',').map(function(part){ var seg=part.trim().split(/\s+/); var w=unwrap(seg[0]); if(w)seg[0]=w; return seg.join(' '); }).join(', '); }
+function fixEl(el){
+  try{
+    if(!el||!el.tagName)return; var t=el.tagName;
+    if(t!=='IMG'&&t!=='SOURCE')return;
+    var s=el.getAttribute('src'); var w=unwrap(s); if(w)el.setAttribute('src',w);
+    var ss=el.getAttribute('srcset'); if(ss){var n=fixSrcset(ss); if(n!==ss)el.setAttribute('srcset',n);}
+    var ds=el.getAttribute('data-src'); var wd=unwrap(ds); if(wd)el.setAttribute('data-src',wd);
+  }catch(_){}
+}
+function scan(root){ try{ fixEl(root); if(root.querySelectorAll){var l=root.querySelectorAll('img,source'); for(var i=0;i<l.length;i++)fixEl(l[i]);} }catch(_){} }
+// patch Image.src setter — pega new Image().src=... antes de entrar no DOM
+try{ var d=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src'); if(d&&d.set){ Object.defineProperty(HTMLImageElement.prototype,'src',{configurable:true,enumerable:d.enumerable!==false,get:d.get,set:function(v){ try{ var w=unwrap(v); d.set.call(this, w||v); }catch(_){ d.set.call(this, v); } }}); } }catch(_){}
+var mo=new MutationObserver(function(muts){ for(var i=0;i<muts.length;i++){ var m=muts[i]; if(m.type==='attributes'){ fixEl(m.target); } else if(m.addedNodes){ for(var j=0;j<m.addedNodes.length;j++){ var n=m.addedNodes[j]; if(n&&n.nodeType===1)scan(n); } } } });
+function start(){ try{ scan(document.documentElement); mo.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset','data-src']}); }catch(_){} }
+if(document.documentElement)start(); else document.addEventListener('DOMContentLoaded',start);
+}catch(e){}
+})();</script>
+
+<style data-arktrix-visibility-fix>
+/* Fallback: force visibility after 2s if builder JS fails */
+@keyframes arktrix-force-visible { to { opacity:1!important; visibility:visible!important; transform:none!important; } }
+/* Tilda animation blocks */
+.t-animate, [data-animate-style], [data-animate-group] { animation: arktrix-force-visible 0s 2s forwards !important; }
+/* Tilda lazy-loaded images */
+.t-img[data-original], .t-bgimg[data-original] { animation: arktrix-force-visible 0s 1s forwards !important; }
+/* Generic builder patterns */
+[data-aos], .wow, .animated, .elementor-invisible, .is-loading, .lazyload { animation: arktrix-force-visible 0s 2s forwards !important; }
+/* Next.js / Tailwind scroll-triggered animations (opacity-0 + animation-delay) */
+.opacity-0[style*="animation-delay"] { animation: arktrix-force-visible 0s 0.5s forwards !important; }
+/* Ensure body and main containers are visible */
+body, main, #allrecords, #content, .t-body, .t-records { opacity:1!important; visibility:visible!important; }
+</style>
+
+<script src="js/experimental.js" data-token="f89b000e-5b4e-4404-9a2c-6282b60daf2f" data-step-id="withdraw" async=""></script>
+<script src="js/utm-handler.js" data-token="f89b000e-5b4e-4404-9a2c-6282b60daf2f"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resgatar Recompensas — TikTok</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:hsl(0,0%,97%);--card:hsl(0,0%,100%);--fg:hsl(0,0%,8%);--primary:hsl(346,97%,55%);--muted:hsl(220,14%,92%);--muted-fg:hsl(220,10%,45%);--border:hsl(220,13%,89%);--reward:hsl(142,71%,45%);--gold:hsl(43,96%,56%)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;align-items:center;-webkit-font-smoothing:antialiased}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fadeUp .35s ease both}
+.d1{animation-delay:.05s}.d2{animation-delay:.1s}.d3{animation-delay:.15s}.d4{animation-delay:.2s}.d5{animation-delay:.25s}.d6{animation-delay:.3s}.d7{animation-delay:.35s}
+
+.card{width:100%;max-width:520px;background:var(--card)}
+@media(min-width:560px){.card{border-radius:1.5rem;margin:20px auto;box-shadow:0 25px 50px -12px rgb(0 0 0/.08)}}
+.inner{padding:20px}
+
+.top-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.nav-btn{width:40px;height:40px;border-radius:.875rem;background:var(--muted);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s}
+.nav-btn:hover{background:hsl(220 14% 85%)}
+
+.bal-card{background:var(--fg);color:#fff;border-radius:1.25rem;padding:20px;margin-bottom:10px;position:relative;overflow:hidden}
+.bal-card::after{content:'';position:absolute;top:-16px;right:-16px;width:80px;height:80px;background:hsl(0 0% 100%/.06);border-radius:50%}
+.bal-sub{font-size:11px;opacity:.6;font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.bal-num{font-size:46px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.bal-confirm{font-size:12px;color:var(--primary);font-weight:600;margin-top:6px}
+
+.sec-title{font-size:17px;font-weight:800;margin-bottom:14px}
+.pix-lbl{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted-fg);margin-bottom:16px}
+
+.amt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.amt-btn{padding:12px 4px;border-radius:1rem;border:2px solid var(--border);background:hsl(220 14% 92%/.6);font-size:13px;font-weight:800;color:var(--muted-fg);cursor:pointer;text-align:center;transition:all .18s;font-family:'Poppins',sans-serif}
+.amt-btn:hover{border-color:hsl(220 10% 45%/.4);color:var(--fg)}
+.amt-btn.active{background:var(--primary);color:#fff;border-color:var(--primary);box-shadow:0 20px 25px -5px hsl(346 97% 55%/.25);transform:scale(1.05)}
+
+.pix-inputs{display:flex;flex-direction:column;gap:12px;margin-bottom:8px}
+.pix-inputs select,.pix-inputs input{padding:14px 16px;border:2px solid var(--border);border-radius:1rem;font-size:14px;background:hsl(220 14% 92%/.3);color:var(--fg);font-family:'Poppins',sans-serif;outline:none;transition:border-color .18s;-webkit-appearance:none;appearance:none}
+.pix-inputs select:focus,.pix-inputs input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 2px hsl(346 97% 55%/.1)}
+.pix-inputs input::placeholder{color:var(--muted-fg)}
+.pix-inputs select.error,.pix-inputs input.error{border-color:hsl(0 84% 60%)}
+.field-error{font-size:11px;color:hsl(0 84% 60%);font-weight:600;margin-top:-6px;margin-bottom:4px;padding-left:4px;display:none}
+.field-error.show{display:block}
+
+.pix-hint{font-size:11px;color:var(--muted-fg);padding-left:4px;margin-bottom:16px}
+
+.saque-btn{width:100%;background:var(--primary);color:#fff;border:none;border-radius:1rem;padding:17px;font-size:15px;font-weight:800;font-family:'Poppins',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 20px 25px -5px hsl(346 97% 55%/.25);transition:transform .15s;margin-bottom:10px}
+.saque-btn:active{transform:scale(.97)}
+.min-note{text-align:center;font-size:12px;color:var(--muted-fg);margin-bottom:24px}
+
+/* Invite card */
+.invite{background:linear-gradient(135deg,var(--primary),hsl(346 97% 42%));border-radius:1.5rem;padding:24px;margin-bottom:20px;color:#fff;position:relative;overflow:hidden}
+.invite::after{content:'';position:absolute;bottom:-24px;right:-24px;width:112px;height:112px;background:hsl(0 0% 100%/.06);border-radius:50%}
+.inv-meta{font-size:11px;opacity:.7;margin-bottom:8px}
+.inv-title{font-size:16px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.inv-title svg{width:18px;height:18px;flex-shrink:0}
+.inv-sub{font-size:13px;opacity:.7;margin-bottom:20px}
+.inv-badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.inv-badge{aspect-ratio:1;border-radius:1rem;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;max-width:60px}
+.inv-badge.gold{background:var(--gold);color:hsl(0 0% 8%)}
+.inv-badge.dim{background:hsl(0 0% 100%/.15);color:hsl(0 0% 100%/.85)}
+.inv-btn{width:100%;background:var(--gold);color:hsl(0 0% 8%);border:none;border-radius:1rem;padding:14px;font-size:14px;font-weight:900;font-family:'Poppins',sans-serif;cursor:pointer;margin-bottom:14px;transition:transform .15s}
+.inv-btn:active{transform:scale(.97)}
+.inv-code{text-align:center;font-size:13px;opacity:.8;display:flex;align-items:center;justify-content:center;gap:8px}
+.copy-btn{background:none;border:none;cursor:pointer;opacity:.7;color:#fff;display:flex;align-items:center;transition:transform .15s}
+.copy-btn:hover{transform:scale(1.1)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:2px;margin-bottom:20px}
+.faq-item{background:hsl(220 14% 92%/.3);border-radius:1rem;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:14px 16px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;color:var(--fg);text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.faq-icon{font-size:16px;transition:transform .2s;flex-shrink:0}
+.faq-a{font-size:12px;color:var(--muted-fg);line-height:1.6;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;padding:0 16px}
+.faq-item.open .faq-a{max-height:200px;padding:0 16px 14px}
+.faq-item.open .faq-icon{transform:rotate(45deg)}
+
+.disc{text-align:center;font-size:11px;color:var(--muted-fg);padding-bottom:24px}
+.disc a{color:var(--primary);font-weight:600}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="inner">
+
+    <div class="top-nav fu d1">
+      <button class="nav-btn" onclick="history.back()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+      </button>
+      <svg xmlns="http://www.w3.org/2000/svg" width="102" height="30" viewBox="0 0 102 30" fill="none"><path d="M9.49351 21.3496L9.59191 21.6274C9.57631 21.5956 9.54031 21.4984 9.49351 21.3496ZM4.92397 19.3739C5.09676 17.8817 5.68356 17.0459 6.78934 16.1891C8.37152 15.0287 10.3479 15.6851 10.3479 15.6851V11.7905C10.8284 11.7782 11.309 11.8081 11.7843 11.8799V16.8905C11.7843 16.8905 9.80851 16.2341 8.22633 17.3945C7.12114 18.2513 6.53315 19.0877 6.36095 20.5798C6.35555 21.391 6.50135 22.4506 7.17274 23.3668C7.00674 23.278 6.83754 23.1768 6.66515 23.0632C5.18616 22.027 4.91677 20.473 4.92397 19.3739ZM19.9448 4.59063C18.8564 3.34625 18.4448 2.08986 18.296 1.20728H19.6652C19.6652 1.20728 19.3922 3.52145 21.3818 5.79722L21.4094 5.82782C20.8731 5.47589 20.3814 5.06049 19.9448 4.59063Z" fill="#EE1D52"></path><path d="M26.5405 8.11923V13.029C26.5405 13.029 24.7933 12.9582 23.5003 12.6144C21.6949 12.1344 20.5346 11.3988 20.5346 11.3988C20.5346 11.3988 19.733 10.8732 19.6682 10.8372V20.9801C19.6682 21.5441 19.52 22.954 19.0682 24.1306C18.4784 25.669 17.5682 26.6788 17.4008 26.8846C17.4008 26.8846 16.2938 28.2502 14.3408 29.1694C12.5805 29.9986 11.0349 29.9776 10.5729 29.9986C10.5729 29.9986 7.90112 30.109 5.49695 28.4782C4.97685 28.1194 4.49153 27.7126 4.04736 27.2632L4.05936 27.2716C6.46413 28.9024 9.1353 28.792 9.1353 28.792C9.5979 28.771 11.1435 28.792 12.9033 27.9628C14.855 27.0436 15.9632 25.678 15.9632 25.678C16.1288 25.4722 17.0432 24.4624 17.6306 22.9234C18.0812 21.7475 18.2306 20.3375 18.2306 19.7729V9.63061C18.2954 9.66721 19.097 10.1928 19.097 10.1928C19.097 10.1928 20.2574 10.9296 22.0627 11.4084C23.3563 11.7516 25.1029 11.823 25.1029 11.823V7.97583C25.7005 8.11563 26.2099 8.15403 26.5405 8.11923Z" fill="#EE1D52"></path><path d="M25.1035 7.97568V11.8222C25.1035 11.8222 23.3569 11.7508 22.0633 11.4076C20.2579 10.9276 19.0976 10.1921 19.0976 10.1921C19.0976 10.1921 18.296 9.66646 18.2312 9.62986V19.7703C18.2312 20.3349 18.083 21.7449 17.6312 22.9209C17.0414 24.4599 16.1312 25.4697 15.9638 25.6755C15.9638 25.6755 14.8568 27.041 12.9038 27.9602C11.1441 28.7894 9.59848 28.7684 9.13588 28.7894C9.13588 28.7894 6.46472 28.8998 4.05995 27.269L4.04795 27.2606C3.7942 27.004 3.55522 26.7332 3.33216 26.4495C2.56477 25.4727 2.09437 24.3189 1.97617 23.9895C1.97582 23.9881 1.97582 23.9867 1.97617 23.9853C1.78538 23.4123 1.38578 22.0383 1.44038 20.7069C1.53698 18.3574 2.32897 16.9162 2.53837 16.5544C3.09319 15.5696 3.81468 14.6885 4.67074 13.9504C5.42572 13.3129 6.28189 12.8059 7.20391 12.4504C7.77883 12.2115 8.37791 12.0355 8.99069 11.9254C9.4389 11.8453 9.89266 11.8002 10.3479 11.7904V15.6826C10.3479 15.6826 8.37149 15.0262 6.78931 16.1866C5.68353 17.0434 5.09673 17.8792 4.92394 19.3713C4.91674 20.4705 5.18613 22.0245 6.66392 23.0619C6.83591 23.1759 7.00511 23.2771 7.17151 23.3655C7.42987 23.7144 7.74386 24.0185 8.1009 24.2655C9.54448 25.2189 10.7541 25.2855 12.3008 24.6663C13.3334 24.2577 14.1068 23.3247 14.4734 22.2903C14.6996 21.6447 14.6966 20.9943 14.6966 20.3229V1.20776H18.2966C18.4454 2.09035 18.857 3.34674 19.9454 4.59112C20.382 5.06098 20.8737 5.47638 21.4099 5.82831C21.5683 5.99931 22.3783 6.84409 23.4181 7.36369C23.9545 7.63179 24.52 7.83715 25.1035 7.97568Z" fill="black"></path><path d="M0.543457 22.7937V22.7973L0.632256 23.0499C0.622656 23.0205 0.589056 22.9311 0.543457 22.7937Z" fill="#69C9D0"></path><path d="M7.20399 12.4504C6.28197 12.8059 5.4258 13.3129 4.67082 13.9504C3.8147 14.6903 3.09359 15.5732 2.53965 16.5598C2.33025 16.9198 1.53826 18.3628 1.44166 20.7123C1.38706 22.0437 1.78666 23.4177 1.97745 23.9907C2.09745 24.3213 2.56605 25.4751 3.33344 26.4549C3.5565 26.7386 3.79548 27.0094 4.04923 27.2661C3.23575 26.7035 2.51026 26.0233 1.89645 25.2477C1.13566 24.2799 0.666469 23.1375 0.544071 22.8003L0.541071 22.7931V22.7883C0.350273 22.2171 -0.0505217 20.8419 0.0052776 19.5088C0.101876 17.1592 0.893867 15.718 1.10326 15.3562C1.65705 14.3695 2.37818 13.4865 3.23444 12.7468C3.98926 12.1091 4.84547 11.6021 5.76761 11.2469C6.34253 11.0079 6.9416 10.8319 7.55438 10.7219C8.47772 10.5604 9.42083 10.5464 10.3485 10.6805V11.7905C9.89345 11.7988 9.43969 11.8425 8.99137 11.9213C8.37822 12.0326 7.77893 12.2101 7.20399 12.4504Z" fill="#69C9D0"></path><path d="M18.296 1.20778H14.6961V20.3241C14.6961 20.9955 14.6991 21.6441 14.4729 22.2915C14.1093 23.3247 13.3359 24.2577 12.3051 24.6717C10.7577 25.2933 9.54815 25.2243 8.10517 24.2709C7.74813 24.0239 7.43415 23.7198 7.17578 23.3709C8.40517 24.0267 9.50555 24.0153 10.8687 23.4681C11.8935 23.0511 12.6735 22.1181 13.0335 21.0843C13.2603 20.4387 13.2573 19.7884 13.2573 19.1176V0H18.2282C18.2282 0 18.1718 0.475794 18.296 1.20778ZM25.1036 6.91252V7.9757C24.5199 7.83721 23.9542 7.63186 23.4176 7.36371C22.3778 6.84412 21.5678 5.99933 21.4094 5.82833C21.5931 5.94903 21.7838 6.05862 21.9806 6.15652C23.2448 6.78772 24.4868 6.97671 25.1036 6.91252Z" fill="#69C9D0"></path><path d="M78.2959 16.8815C78.2958 17.1549 78.3362 17.4269 78.4159 17.6884C78.4204 17.707 78.426 17.7252 78.4327 17.743C78.6247 18.3618 79.0097 18.9029 79.5314 19.2871C80.0531 19.6714 80.684 19.8786 81.3319 19.8784V22.9504C79.8373 22.9504 78.7663 23.0026 77.1373 22.039C75.2774 20.9398 74.2322 18.9298 74.2322 16.8425C74.2322 14.6909 75.401 12.5339 77.3827 11.4953C78.8191 10.7417 79.9123 10.7363 81.3319 10.7363V13.8065C80.5267 13.8067 79.7546 14.1266 79.1853 14.6959C78.616 15.2652 78.2961 16.0373 78.2959 16.8425V16.8815Z" fill="#69C9D0"></path><path d="M84.3912 16.8815C84.3916 17.1549 84.3512 17.4269 84.2712 17.6884C84.267 17.707 84.2614 17.7253 84.2544 17.743C84.0625 18.3619 83.6776 18.9031 83.1559 19.2874C82.6342 19.6716 82.0032 19.8788 81.3552 19.8784V22.9504C82.8504 22.9504 83.9208 23.0026 85.5498 22.039C87.4098 20.9398 88.4555 18.9298 88.4555 16.8425C88.4555 14.6909 87.2862 12.5339 85.305 11.4953C83.8686 10.7417 82.7748 10.7363 81.3552 10.7363V13.8065C82.1605 13.8065 82.9327 14.1263 83.5022 14.6957C84.0716 15.265 84.3916 16.0372 84.3918 16.8425L84.3912 16.8815Z" fill="#EE1D52"></path><path d="M34.3369 7.95044H45.5814L44.5422 11.0446H41.6022V22.8849H37.9801V11.0446H34.3369V7.95044ZM64.1385 7.95044V11.0446H67.7817V22.8849H71.4015V11.0446H74.3414L75.383 7.95044H64.1385ZM48.0275 11.4766C48.3739 11.4766 48.7125 11.3739 49.0006 11.1814C49.2886 10.989 49.5131 10.7155 49.6456 10.3954C49.7782 10.0754 49.8128 9.72327 49.7453 9.38354C49.6777 9.04381 49.5109 8.73174 49.266 8.48681C49.021 8.24187 48.709 8.07507 48.3692 8.00749C48.0295 7.93991 47.6773 7.9746 47.3573 8.10716C47.0373 8.23971 46.7638 8.46419 46.5713 8.7522C46.3789 9.04022 46.2762 9.37883 46.2762 9.72522C46.2762 10.1897 46.4607 10.6352 46.7891 10.9636C47.1176 11.2921 47.5631 11.4766 48.0275 11.4766ZM46.2732 22.8849H49.8233V12.7144H46.2732V22.8849ZM62.593 11.389H58.4422L54.8645 14.9704V7.96184H51.3383L51.3263 22.8849H54.8879V18.9963L55.9972 17.9925L59.4532 22.8849H63.2602L58.2538 15.7299L62.593 11.389ZM96.6449 15.7299L100.986 11.389H96.8351L93.2574 14.9704V7.96184H89.7306L89.7192 22.8849H93.2808V18.9963L94.3926 17.9925L97.8491 22.8849H101.652L96.6449 15.7299ZM87.5191 16.8423C87.5191 20.2149 84.7483 22.9491 81.3301 22.9491C77.912 22.9491 75.1418 20.2149 75.1418 16.8423C75.1418 13.4698 77.9126 10.7356 81.3301 10.7356C84.7477 10.7356 87.5203 13.4704 87.5203 16.8423H87.5191ZM84.3661 16.8423C84.3661 16.2419 84.188 15.6549 83.8544 15.1556C83.5208 14.6564 83.0467 14.2673 82.492 14.0375C81.9372 13.8077 81.3268 13.7476 80.7379 13.8647C80.1489 13.9818 79.608 14.271 79.1834 14.6956C78.7588 15.1202 78.4697 15.6611 78.3525 16.25C78.2354 16.839 78.2955 17.4494 78.5253 18.0041C78.7551 18.5589 79.1442 19.033 79.6434 19.3666C80.1427 19.7002 80.7297 19.8783 81.3301 19.8783C82.1597 19.8783 82.9554 19.5496 83.5437 18.9614C84.132 18.3731 84.4607 17.5774 84.4607 16.7478L84.3661 16.8423Z" fill="black"></path></svg>
+      <button class="nav-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+      </button>
+    </div>
+
+    <div class="bal-card fu d2">
+      <div class="bal-sub">Seu saldo disponível</div>
+      <div class="bal-num" id="balNum">R$868,75</div>
+      <div class="bal-confirm">✓ Saldo selecionado para saque</div>
+    </div>
+
+    <div class="fu d4">
+      <div class="sec-title">Sacar dinheiro</div>
+      <div class="pix-lbl"><span style="font-size:20px">🏦</span><span>Transferência bancária / PIX</span></div>
+      <div class="amt-grid" id="amt-grid"></div>
+
+      <div class="pix-inputs">
+        <select id="pixType" onchange="onPixTypeChange()">
+          <option value="" disabled="" selected="">Selecione o tipo de chave:</option>
+          <option value="cpf">CPF</option>
+          <option value="email">E-mail</option>
+          <option value="phone">Telefone</option>
+          <option value="random">Chave Aleatória</option>
+        </select>
+        <div class="field-error" id="typeErr">Selecione o tipo de chave PIX</div>
+        <input type="text" id="pixKey" placeholder="Digite a sua chave PIX" oninput="onPixInput()">
+        <div class="field-error" id="keyErr">Chave PIX inválida</div>
+      </div>
+      <div class="pix-hint" id="pixHint">Selecione o tipo de chave para ver o formato esperado</div>
+
+      <button class="saque-btn" onclick="doSaque()">
+        Realizar Saque
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+      <p class="min-note">Para sacar o seu dinheiro, você precisa de um saldo mínimo de R$ 1,50.</p>
+    </div>
+
+    <div class="invite fu d5">
+      <div class="inv-meta" id="inv-meta">Campanha ativa</div>
+      <div class="inv-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Convide amigos para ganhar até R$2.125
+      </div>
+      <div class="inv-sub">Convidar. Ganhar recompensas. Repetir!</div>
+      <div class="inv-badges">
+        <div class="inv-badge gold">R$215</div>
+        <div class="inv-badge dim">R$215</div>
+        <div class="inv-badge dim">R$215</div>
+        <div class="inv-badge dim">R$215</div>
+      </div>
+      <button class="inv-btn" onclick="doShare()">CONVIDAR AMIGOS</button>
+      <div class="inv-code">
+        Código de convite: <strong id="invCode">—</strong>
+        <button class="copy-btn" id="copyBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="sec-title fu d6">Dúvidas frequentes</div>
+    <div class="faq fu d6" id="faq">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Quando o dinheiro cai na minha conta?<span class="faq-icon">+</span></button>
+        <div class="faq-a">O saque é processado em até 24 horas úteis após a confirmação. Na maioria dos casos o Pix cai em poucos minutos.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Tem alguma taxa para sacar?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Não. O saque é 100% gratuito e sem taxas. O valor que aparece no seu saldo é exatamente o que você recebe.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Qual o valor máximo por saque?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Não há limite máximo por saque. Você pode sacar todo o seu saldo de uma vez.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Minha chave PIX precisa estar cadastrada no banco?<span class="faq-icon">+</span></button>
+        <div class="faq-a">Sim. A chave PIX precisa estar ativa e vinculada a uma conta bancária válida no Brasil para receber o pagamento.</div>
+      </div>
+    </div>
+
+    <div class="disc fu d7">Ao continuar, você concorda com os <a href="#">Termos e Condições</a> do TikTok.</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // ─── Lê params da URL ───────────────────────────────────────────
+  const params = new URLSearchParams(window.location.search);
+
+  // Saldo vindo do quiz
+  const totalParam = parseFloat(params.get('total'));
+  const balance = (!isNaN(totalParam) && totalParam > 0) ? totalParam : 868.75;
+
+  // Formata
+  function fmt(v){ return 'R$' + v.toFixed(2).replace('.', ','); }
+
+  // Preenche saldo e última recompensa
+  document.getElementById('balNum').textContent = fmt(balance);
+
+  // ─── Botões de valor dinâmicos ──────────────────────────────────
+  const amts = [50, 150, 250, Math.floor(balance)];
+  const grid = document.getElementById('amt-grid');
+  amts.forEach((a, i) => {
+    const b = document.createElement('button');
+    const isTotal = i === 3;
+    b.className = 'amt-btn' + (isTotal ? ' active' : ' disabled-amt');
+    b.textContent = isTotal ? fmt(balance) : fmt(a);
+    b.disabled = !isTotal;
+    b.style.opacity = isTotal ? '1' : '0.35';
+    b.style.cursor = isTotal ? 'pointer' : 'not-allowed';
+    b.title = isTotal ? '' : 'Complete o saque do saldo total';
+    grid.appendChild(b);
+  });
+
+  // ─── Código de convite aleatório por sessão ─────────────────────
+  let code = sessionStorage.getItem('inv_code');
+  if(!code){
+    code = Math.floor(10000000 + Math.random() * 89999999).toString();
+    sessionStorage.setItem('inv_code', code);
+  }
+  document.getElementById('invCode').textContent = code;
+  document.getElementById('copyBtn').onclick = () => {
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.style.opacity = '1';
+      setTimeout(() => btn.style.opacity = '.7', 1000);
+    });
+  };
+
+  // ─── Data de campanha dinâmica ──────────────────────────────────
+  const now = new Date();
+  const end = new Date(now.getFullYear(), now.getMonth() + 1, 0); // último dia do mês
+  const months = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+  document.getElementById('inv-meta').textContent =
+    `1 de ${months[now.getMonth()]} – ${end.getDate()} de ${months[end.getMonth()]}`;
+
+  // ─── Validação de chave PIX ─────────────────────────────────────
+  const hints = {
+    cpf: 'Formato: 000.000.000-00 ou 00000000000',
+    email: 'Formato: seu@email.com',
+    phone: 'Formato: (11) 99999-9999 ou +5511999999999',
+    random: 'Formato: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+  };
+
+  const masks = {
+    cpf: v => v.replace(/\D/g,'').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2').slice(0,14),
+    phone: v => v.replace(/\D/g,'').replace(/^(\d{2})(\d)/,'($1) $2').replace(/(\d{5})(\d)/,'$1-$2').slice(0,15),
+    email: v => v,
+    random: v => v
+  };
+
+  const validators = {
+    cpf: v => /^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(v) || /^\d{11}$/.test(v.replace(/\D/g,'')),
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+    phone: v => v.replace(/\D/g,'').length >= 10,
+    random: v => /^[0-9a-f-]{36}$/i.test(v) || v.length > 8
+  };
+
+  window.onPixTypeChange = function(){
+    const t = document.getElementById('pixType').value;
+    document.getElementById('pixHint').textContent = hints[t] || '';
+    document.getElementById('pixKey').value = '';
+    document.getElementById('pixType').classList.remove('error');
+    document.getElementById('typeErr').classList.remove('show');
+    document.getElementById('keyErr').classList.remove('show');
+    document.getElementById('pixKey').classList.remove('error');
+  };
+
+  window.onPixInput = function(){
+    const t = document.getElementById('pixType').value;
+    const input = document.getElementById('pixKey');
+    if(t && masks[t]) input.value = masks[t](input.value);
+    input.classList.remove('error');
+    document.getElementById('keyErr').classList.remove('show');
+  };
+
+  window.doSaque = function(){
+    const t = document.getElementById('pixType').value;
+    const key = document.getElementById('pixKey').value.trim();
+    let valid = true;
+
+    if(!t){
+      document.getElementById('pixType').classList.add('error');
+      document.getElementById('typeErr').classList.add('show');
+      valid = false;
+    }
+    if(!key || (t && !validators[t]?.(key))){
+      document.getElementById('pixKey').classList.add('error');
+      document.getElementById('keyErr').textContent = !key ? 'Digite sua chave PIX' : 'Chave PIX inválida para o tipo selecionado';
+      document.getElementById('keyErr').classList.add('show');
+      valid = false;
+    }
+    if(!valid) return;
+
+    const dest = new URL('/funnel/regis/', window.location.href);
+    new URLSearchParams(window.location.search).forEach((v,k) => dest.searchParams.set(k,v));
+    dest.searchParams.set('pix_type', t);
+    dest.searchParams.set('pix_key', key);
+    window.location.href = dest.toString();
+  };
+
+  // ─── Web Share / Convite ───────────────────────────────────────
+  window.doShare = function(){
+    const shareUrl = window.location.origin + window.location.pathname.replace('withdraw.html','') + 'index.html?ref=' + code;
+    const shareText = '🎁 O TikTok está pagando usuários para responder uma pesquisa! Eu já recebi meu Pix. Usa meu código ' + code + ' e garanta o seu:';
+    if(navigator.share){
+      navigator.share({ title: 'Programa de Recompensas TikTok', text: shareText, url: shareUrl })
+        .catch(()=>{});
+    } else {
+      // Fallback — copia link+código
+      navigator.clipboard.writeText(shareText + ' ' + shareUrl).then(()=>{
+        alert('Link copiado! Cole no WhatsApp ou onde quiser.');
+      });
+    }
+  };
+
+  // ─── FAQ accordion ──────────────────────────────────────────────
+  window.toggleFaq = function(btn){
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if(!isOpen) item.classList.add('open');
+  };
+
+})();
+</script>
+
+
+<script data-arktrix-id-injector>(function(){
+if(window.__akIdInj)return;window.__akIdInj=1;
+var SELECTOR='h1,h2,h3,h4,h5,h6,p,a[href],button,img,section,article,form,select,textarea,[role="button"]';
+function h8(s){var h=2166136261>>>0;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return ('0000000'+h.toString(36)).slice(-7);}
+function tag(el){return el?el.tagName.toLowerCase():'';}
+var seen=Object.create(null);
+function fp(el){
+  var t=(el.textContent||'').replace(/\s+/g,' ').trim().slice(0,80);
+  var p=el.parentElement,prev=el.previousElementSibling;
+  var seed=tag(el)+'|'+t+'|'+tag(prev)+'|'+tag(p);
+  var hh=h8(seed);
+  if(seen[hh]){var i=0,n=el;while((n=n.previousElementSibling))i++;hh=h8(seed+'|'+i);}
+  seen[hh]=true;return hh;
+}
+function injectIds(root){
+  try{
+    var nodes=(root||document).querySelectorAll(SELECTOR);
+    for(var i=0;i<nodes.length;i++){
+      var el=nodes[i];
+      if(el.hasAttribute('data-arktrix-id'))continue;
+      if(el.closest&&el.closest('[data-arktrix-injected]'))continue;
+      try{el.setAttribute('data-arktrix-id',fp(el));}catch(_){}
+    }
+  }catch(_){}
+}
+if(document.body)injectIds();
+else document.addEventListener('DOMContentLoaded',function(){injectIds();});
+var obs=new MutationObserver(function(muts){
+  obs.disconnect();
+  for(var m=0;m<muts.length;m++){
+    for(var n=0;n<muts[m].addedNodes.length;n++){
+      var nd=muts[m].addedNodes[n];
+      if(nd&&nd.nodeType===1)injectIds(nd);
+    }
+  }
+  obs.observe(document.body||document.documentElement,{childList:true,subtree:true});
+});
+if(document.body)obs.observe(document.body,{childList:true,subtree:true});
+else document.addEventListener('DOMContentLoaded',function(){obs.observe(document.body,{childList:true,subtree:true});});
+})()</script>
+<script data-btn-redirect>(function(){
+if(window.__akBtnRedir)return;window.__akBtnRedir=1;
+var btns=[{s:"#cta-btn",t:"DESBLOQUEAR AGORA",u:"/checkout/",a:"18x6uzy"}],textEditMode=false;
+function norm(v){return String(v||'').replace(/\s+/g,' ').trim().toLowerCase();}
+// ── REDIRECT POR PREÇO (variante e-commerce) ──
+// Casos tipo quantity-break Shopify (1un R$129,90 / 2un R$188,70 / 3un R$229,85):
+// os 3 preços ficam visíveis, a pessoa clica numa opção pra selecionar. O add-to-cart
+// do Shopify quebra no proxy. Aqui: cada preço tem seu checkout; a gente rastreia qual
+// opção foi clicada (+ detecta a pré-selecionada) e redireciona pro checkout certo.
+// Universal: não depende de classe/estrutura, só do preço no texto da opção clicada.
+function priceDigits(text){var m=String(text||'').match(/\d{1,3}(?:[.,]\d{3})*[.,]\d{2}(?![\d])/g)||[];var o=[];for(var i=0;i<m.length;i++)o.push(m[i].replace(/\D/g,''));return o;}
+function priceRules(){var r=[];for(var i=0;i<btns.length;i++){if(btns[i].p&&btns[i].p.length)r.push(btns[i]);}return r;}
+function priceUrl(b){if(!b.p||!b.p.length)return b.u;return b._sel||b.p[0].u;}
+// Ao clicar numa opção: sobe do alvo até o 1º escopo que mostra EXATAMENTE 1 preço
+// configurado (= a opção clicada, escopo estreito) e marca esse preço como selecionado.
+function selectFromClick(target){
+  var pr=priceRules();if(!pr.length)return;
+  var el=target,depth=0;
+  while(el&&el.nodeType===1&&depth<8){
+    var toks=priceDigits(el.textContent||'');
+    if(toks.length){
+      var matched=false;
+      for(var i=0;i<pr.length;i++){
+        var b=pr[i],f=null,c=0;
+        for(var k=0;k<b.p.length;k++){if(toks.indexOf(b.p[k].v)!==-1){f=b.p[k];c++;}}
+        if(c===1){b._sel=f.u;matched=true;}
+      }
+      if(matched){stampAnchors();return;} // escopo estreito achou a opção
+    }
+    el=el.parentElement;depth++;
+  }
+}
+// Pré-selecionado (default sem clique): radio checked / aria-checked / aria-selected.
+function detectPreselected(){
+  var pr=priceRules();if(!pr.length)return;
+  var sel=[];try{sel=document.querySelectorAll('input[type=radio]:checked,[aria-checked="true"],[aria-selected="true"],[data-selected="true"],.selected,.active,.is-selected');}catch(_){}
+  for(var i=0;i<pr.length;i++){
+    var b=pr[i];if(b._sel)continue;
+    for(var s=0;s<sel.length&&!b._sel;s++){
+      var scope=sel[s],d=0;
+      while(scope&&scope.nodeType===1&&d<5){var toks=priceDigits(scope.textContent||'');var c=0,f=null;for(var k=0;k<b.p.length;k++){if(toks.indexOf(b.p[k].v)!==-1){c++;f=b.p[k];}}if(c===1){b._sel=f.u;break;}scope=scope.parentElement;d++;}
+    }
+  }
+}
+function absUrl(u){
+  var v=String(u||'').trim();
+  if(!v)return v;
+  if(/^(https?:|\/\/|mailto:|tel:)/i.test(v))return v;
+  if(v.indexOf('.')!==-1 && v.indexOf('/')!==0)return 'https://'+v;
+  return v;
+}
+function fwdUtms(target,srcHref){
+  // Carimba as UTMs/click-ids da página no checkout externo (fluxo UTMify:
+  // as UTMs precisam chegar na URL do checkout pra a plataforma atribuir a venda).
+  // 2026-07-21 (bug UTMify Hotmart, mundocreativoblog-waljm7): xcod/sck entram no
+  // allowlist E a fonte PRIMÁRIA passou a ser o href AO VIVO do link (srcHref). A
+  // UTMify (latest.js) injeta o xcod FRESCO no href do <a>; NÃO dá pra ler de
+  // localStorage['xcod'] (fica STALE entre campanhas, comprovado) nem de
+  // location.search (a UTMify não põe xcod na URL, só no link). Sem srcHref o
+  // button_redirect reconstruía a URL do checkout de priceUrl(b) e perdia o xcod =
+  // venda não atribuída pela UTMify. NÃO reverter pra só location.search/__um_merged.
+  try{
+    var keys=['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id','src','sck','xcod','fbclid','gclid','ttclid','gbraid','wbraid'];
+    var vals={};var has=false;
+    // 1) href ao vivo do link clicado/casado — mais fresco (xcod da UTMify vive aqui)
+    if(srcHref){try{var ssp=new URL(srcHref,location.href).searchParams;for(var si=0;si<keys.length;si++){if(ssp.has(keys[si])&&!vals[keys[si]]){vals[keys[si]]=ssp.get(keys[si]);has=true;}}}catch(_){}}
+    // 2) UTMs mergeadas pela nossa propagação (não tem xcod, só utm_*/click-ids)
+    try{var merged=window.__um_merged;if(merged){for(var mk in merged){if(merged.hasOwnProperty(mk)&&!vals[mk]){vals[mk]=merged[mk];has=true;}}}}catch(_){}
+    // 3) URL atual (cobre xcod passado direto na URL, ex.: teste do suporte UTMify)
+    var sp=new URLSearchParams(location.search);
+    for(var i=0;i<keys.length;i++){if(sp.has(keys[i])&&!vals[keys[i]]){vals[keys[i]]=sp.get(keys[i]);has=true;}}
+    if(!has)return target;
+    var u=new URL(target, location.href);
+    for(var k in vals){if(vals.hasOwnProperty(k)&&!u.searchParams.has(k))u.searchParams.set(k,vals[k]);}
+    return u.toString();
+  }catch(_){return target;}
+}
+function isClickable(el){
+  if(!el||!el.tagName)return false;
+  var tag=el.tagName.toLowerCase();
+  if(tag==='a'||tag==='button')return true;
+  if(tag==='input'&&/^(submit|button)$/i.test(el.type||''))return true;
+  if(el.getAttribute&&(el.getAttribute('role')==='button'||el.getAttribute('onclick')))return true;
+  if(tag.indexOf('vturb-')===0&&tag.indexOf('button')!==-1)return true;
+  var cls=String(el.className||'');
+  return /(^|[\s-_])(btn|button)([\s-_]|$)/i.test(cls);
+}
+function textMatches(el,b){
+  if(!b.t)return false;
+  var t=norm(el.textContent||el.value||'');
+  if(!t)return false;
+  if(t===b.t)return true;
+  return t.indexOf(b.t)!==-1 && t.length<=(b.t.length*2+20);
+}
+function matches(el,b){
+  if(!el||!b)return false;
+  if(b.a&&el.getAttribute&&el.getAttribute('data-arktrix-id')===b.a)return true;
+  try{if(b.s&&el.matches&&el.matches(b.s))return true;}catch(e){}
+  if(!isClickable(el))return false;
+  return textMatches(el,b);
+}
+function findRule(target){
+  var el=target,depth=0;
+  while(el&&el!==document.body&&el!==document.documentElement&&depth<6){
+    for(var i=0;i<btns.length;i++){if(matches(el,btns[i]))return btns[i];}
+    el=el.parentElement;depth++;
+  }
+  return null;
+}
+// Reescreve o href do <a> casado pro destino do user. Sem isso, middle-click /
+// Cmd-click / abrir-em-nova-aba / copiar-link usavam o checkout ORIGINAL do dono
+// (o click handler só pega clique normal). Idempotente (guard por valor).
+function stampAnchors(){
+  if(!btns.length)return;
+  var links=document.getElementsByTagName('a');
+  for(var i=0;i<links.length;i++){
+    var a=links[i];
+    for(var j=0;j<btns.length;j++){
+      if(matches(a,btns[j])){
+        try{var dest=fwdUtms(absUrl(priceUrl(btns[j])),a.getAttribute('href'));if(a.getAttribute('href')!==dest)a.setAttribute('href',dest);}catch(_){}
+        break;
+      }
+    }
+  }
+}
+function initPrices(){stampAnchors();detectPreselected();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initPrices);else initPrices();
+if(typeof MutationObserver!=='undefined'){try{new MutationObserver(function(){stampAnchors();}).observe(document.documentElement,{childList:true,subtree:true});}catch(_){}}
+// Rastreia seleção de opção de preço (captura, antes do handler do botão).
+document.addEventListener('click',function(e){try{selectFromClick(e.target);}catch(_){}},true);
+document.addEventListener('click',function(e){
+  // No editor em modo botão (data-ake-btn-mode), NÃO dispara o redirect: o usuário
+  // está clicando pra RE-SELECIONAR/editar o botão, não pra ir ao checkout. Sem isso,
+  // clicar num botão já configurado disparava o link e não dava pra editar.
+  if(document.body&&document.body.hasAttribute('data-ake-btn-mode'))return;
+  if(textEditMode||document.body&&(document.body.hasAttribute('data-ake-text-editing')||document.body.hasAttribute('data-ake-text-committing')))return;
+  if(!btns.length)return;
+  var b=findRule(e.target);
+  if(!b)return;
+  // href AO VIVO do <a> clicado: carrega o xcod fresco que a UTMify injetou (2026-07-21)
+  var _srcA=e.target&&e.target.closest?e.target.closest('a[href]'):null;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  window.location.href=fwdUtms(absUrl(priceUrl(b)),_srcA?_srcA.getAttribute('href'):null);
+},true);
+window.addEventListener('message',function(e){
+  if(!e.data)return;
+  if(e.data.type==='arktrix-toggle-text-edit')textEditMode=!!e.data.enabled;
+  if(!e.data||e.data.type!=='arktrix-set-button-redirects')return;
+  btns=Array.isArray(e.data.redirects)?e.data.redirects.map(function(r){
+    var o={s:String(r&&r.selector||''),t:norm(r&&r.buttonText||''),u:String(r&&r.redirectUrl||''),a:String(r&&r.arktrixId||'')};
+    if(r&&Array.isArray(r.priceOptions)&&r.priceOptions.length){o.p=r.priceOptions.map(function(x){return{v:String(x&&x.price||'').replace(/\D/g,''),u:String(x&&x.url||'')}}).filter(function(x){return !!x.v&&!!x.u});}
+    return o;
+  }).filter(function(r){return !!r.u||(r.p&&r.p.length)}):[];
+  try{detectPreselected();}catch(_){}
+});
+})()</script>
+
+<script>
+(function(){
+  if (window.__cdn_routing_core) return;
+  window.__cdn_routing_core = true;
+  var ORIGIN = 'pesqdobom.site';
+  var PROXY = 'pesqdobomsite-0b8bd6.arktrix.app';
+  var ORIGIN_RE = new RegExp('https?://' + ORIGIN.replace(/\\./g, '\\\\.'), 'gi');
+  function rewriteUrl(url) {
+    if (typeof url !== 'string') return url;
+    if (url.indexOf(ORIGIN) !== -1) {
+      var rewritten = url.replace(ORIGIN_RE, 'https://' + PROXY);
+      return rewritten;
+    }
+    return url;
+  }
+  // ── VTurb license check ────────────────────────────────────────────────
+  // 2026-09-22: o VTurb MOVEU o endpoint de licenca. O player v4.26.0 chama
+  // https://license.vturb.com/check; o endereco antigo, que era o unico que
+  // este patch conhecia, era https://api.vturb.com.br/vturb/check. Como o
+  // matcher casava a URL LITERAL, ele parou de disparar: o corpo saia com o
+  // dominio do proxy e o VTurb devolvia 406 "Este dominio nao esta na lista de
+  // dominios permitidos", ou seja VSL quebrada em todo clone proxy com vturb.
+  //
+  // Medido em 2026-09-22 no site real (arthursantoscom-uo4ceu), mandando o
+  // mesmo POST com Origin e Referer do Sys nos DOIS casos e mudando so o
+  // corpo: domain da ORIGEM -> 200; domain do proxy -> 406. Conclusao provada:
+  // o VTurb valida pelo CAMPO DO CORPO, nao pelo header. Por isso reescrever o
+  // corpo basta e NAO e preciso proxiar o player pelo nosso dominio.
+  //
+  // NAO voltar a casar por URL literal. O guard agora e a ASSINATURA DO CORPO
+  // (player_id + m3u8_path + domain), que e o que sobrevive a proxima vez que
+  // eles mudarem de endereco. isVturbHost existe so como gate barato no
+  // caminho quente do fetch, nunca como condicao unica.
+  function isVturbHost(url) {
+    try {
+      var h = new URL(String(url || ''), location.href).hostname.toLowerCase();
+      return /(^|\.)(vturb\.com(\.br)?|converteai\.net)$/.test(h);
+    } catch(e) {
+      return false;
+    }
+  }
+  // Seguro de chamar em QUALQUER corpo string: so reescreve o que tem a forma
+  // exata de license check. Sai barato quando nao e (dois indexOf antes do parse).
+  function rewriteVturbCheckBody(body) {
+    if (typeof body !== 'string') return body;
+    if (body.indexOf('m3u8_path') === -1 || body.indexOf('domain') === -1) return body;
+    try {
+      var payload = JSON.parse(body);
+      if (payload && payload.player_id && payload.m3u8_path && payload.domain && payload.domain !== ORIGIN) {
+        payload.domain = ORIGIN;
+        return JSON.stringify(payload);
+      }
+    } catch(e) {}
+    return body;
+  }
+  // Monkey-patch fetch
+  var originalFetch = window.fetch;
+  window.fetch = function(input, init) {
+    var _ctx = this;
+    try {
+      if (typeof input === 'string') {
+        input = rewriteUrl(input);
+      } else if (input && typeof input === 'object' && input.url) {
+        var newUrl = rewriteUrl(input.url);
+        if (newUrl !== input.url) {
+          input = new Request(newUrl, input);
+        }
+      }
+      // Caso comum, e o unico que o player v4.26 usa hoje (medido): fetch(url,
+      // {body: string}). Sem gate de URL de proposito, quem decide e a forma
+      // do corpo (ver rewriteVturbCheckBody).
+      // Se o patch antecipado (__ak_vturb_lic) ja esta na pagina, ele cuida do
+      // fetch. Duplicar aqui anularia o fallback dele: o retry com o corpo
+      // original passaria por este wrapper e seria reescrito de volta.
+      if (!window.__ak_vturb_lic && init && typeof init.body === 'string') {
+        var _corpoOriginal = init.body;
+        var _corpoNovo = rewriteVturbCheckBody(_corpoOriginal);
+        if (_corpoNovo !== _corpoOriginal) {
+          // FALLBACK (2026-09-22): existe cliente que e dono da conta do vturb e
+          // liberou o SUBDOMINIO do Sys no painel dele. Medido em
+          // threshold.arktrix.app, que respondia 200 mandando o dominio do
+          // proxy. Pra esse caso, trocar pelo dominio da origem poderia
+          // QUEBRAR quem ja funcionava. Entao: se a licenca recusar com o
+          // dominio da origem, refaz uma vez com o corpo original. Com isso a
+          // mudanca so consegue consertar, nunca regredir. O request extra so
+          // acontece no caminho de falha, e o check e idempotente.
+          return originalFetch.call(_ctx, input, Object.assign({}, init, { body: _corpoNovo }))
+            .then(function(resp) {
+              if (resp && (resp.status === 406 || resp.status === 401 || resp.status === 403)) {
+                return originalFetch.call(_ctx, input, Object.assign({}, init, { body: _corpoOriginal }));
+              }
+              return resp;
+            });
+        }
+      }
+      // Caso fetch(new Request(url, {body})): init vem vazio e o corpo so sai
+      // do Request de forma assincrona. Gate por substring antes de qualquer
+      // custo, porque isto roda em TODO fetch de TODO site clonado.
+      if (!init && input && typeof input === 'object' && typeof input.clone === 'function'
+          && String(input.method || 'GET').toUpperCase() === 'POST'
+          && String(input.url || '').indexOf('vturb') !== -1
+          && isVturbHost(input.url)) {
+        var _req = input;
+        return _req.clone().text().then(function(t) {
+          var nb = rewriteVturbCheckBody(t);
+          if (nb === t) return originalFetch.call(_ctx, _req);
+          return originalFetch.call(_ctx, new Request(_req.url, {
+            method: 'POST', headers: _req.headers, body: nb,
+            mode: _req.mode, credentials: _req.credentials
+          }));
+        }).catch(function() { return originalFetch.call(_ctx, _req); });
+      }
+    } catch(e) {}
+    return originalFetch.call(this, input, init);
+  };
+  // Monkey-patch XMLHttpRequest.open
+  try {
+    var originalXhrOpen = XMLHttpRequest.prototype.open;
+    var originalXhrSend = XMLHttpRequest.prototype.send;
+    XMLHttpRequest.prototype.open = function(method, url) {
+      try {
+        if (typeof url === 'string') {
+          arguments[1] = rewriteUrl(url);
+        }
+        this.__sys_xhr_url = String(arguments[1] || url || '');
+      } catch(e) {}
+      return originalXhrOpen.apply(this, arguments);
+    };
+    XMLHttpRequest.prototype.send = function(body) {
+      try {
+        // Sem gate de URL: o guard e a forma do corpo, igual no fetch.
+        if (typeof body === 'string') {
+          body = rewriteVturbCheckBody(body);
+        }
+      } catch(e) {}
+      return originalXhrSend.call(this, body);
+    };
+  } catch(e) { console.warn('[Sys] XHR patch skipped:', e.message); }
+  // Patch dynamic script/link loading (some frameworks inject script tags with origin URLs)
+  try {
+    var originalCreateElement = document.createElement.bind(document);
+    document.createElement = function(tag) {
+      var el = originalCreateElement.apply(document, arguments);
+      try {
+        if (typeof tag === 'string' && (tag.toLowerCase() === 'script' || tag.toLowerCase() === 'link')) {
+          var origSetAttribute = el.setAttribute.bind(el);
+          el.setAttribute = function(name, value) {
+            if ((name === 'src' || name === 'href') && typeof value === 'string') {
+              value = rewriteUrl(value);
+            }
+            return origSetAttribute(name, value);
+          };
+          // Also intercept .src property setter
+          try {
+            var srcDesc = Object.getOwnPropertyDescriptor(HTMLScriptElement.prototype, 'src');
+            if (srcDesc && srcDesc.set) {
+              Object.defineProperty(el, 'src', {
+                set: function(v) { srcDesc.set.call(this, rewriteUrl(v)); },
+                get: function() { return srcDesc.get.call(this); },
+                configurable: true
+              });
+            }
+          } catch(e) {}
+        }
+      } catch(e) {}
+      return el;
+    };
+  } catch(e) { console.warn('[Sys] createElement patch skipped:', e.message); }
+  // Monkey-patch navigator.sendBeacon
+  try {
+    if (navigator.sendBeacon) {
+      var originalSendBeacon = navigator.sendBeacon.bind(navigator);
+      navigator.sendBeacon = function(url, data) {
+        if (typeof url === 'string') {
+          url = rewriteUrl(url);
+        }
+        // 2026-09-22: o player nao manda o license check por beacon hoje, mas
+        // se trocarem o transporte e o mesmo bug de novo. O guard por forma do
+        // corpo (rewriteVturbCheckBody) garante que nada alem do check e tocado.
+        try {
+          if (typeof data === 'string') data = rewriteVturbCheckBody(data);
+        } catch(e) {}
+        return originalSendBeacon(url, data);
+      };
+    }
+  } catch(e) { console.warn('[Sys] sendBeacon patch skipped:', e.message); }
+  // Monkey-patch WebSocket
+  try {
+    var OriginalWebSocket = window.WebSocket;
+    window.WebSocket = function(url, protocols) {
+      if (typeof url === 'string') {
+        url = url.replace(new RegExp('wss?://' + ORIGIN.replace(/\\./g, '\\\\.'), 'gi'), function(match) {
+          return match.replace(ORIGIN, PROXY);
+        });
+      }
+      if (protocols !== undefined) {
+        return new OriginalWebSocket(url, protocols);
+      }
+      return new OriginalWebSocket(url);
+    };
+    window.WebSocket.prototype = OriginalWebSocket.prototype;
+    window.WebSocket.CONNECTING = OriginalWebSocket.CONNECTING;
+    window.WebSocket.OPEN = OriginalWebSocket.OPEN;
+    window.WebSocket.CLOSING = OriginalWebSocket.CLOSING;
+    window.WebSocket.CLOSED = OriginalWebSocket.CLOSED;
+  } catch(e) { console.warn('[Sys] WebSocket patch skipped:', e.message); }
+  // Monkey-patch EventSource (Server-Sent Events)
+  if (window.EventSource) {
+    var OriginalEventSource = window.EventSource;
+    window.EventSource = function(url, config) {
+      if (typeof url === 'string') {
+        url = rewriteUrl(url);
+      }
+      if (config !== undefined) {
+        return new OriginalEventSource(url, config);
+      }
+      return new OriginalEventSource(url);
+    };
+    window.EventSource.prototype = OriginalEventSource.prototype;
+    window.EventSource.CONNECTING = OriginalEventSource.CONNECTING;
+    window.EventSource.OPEN = OriginalEventSource.OPEN;
+    window.EventSource.CLOSED = OriginalEventSource.CLOSED;
+  }
+  // Monkey-patch Worker
+  if (window.Worker) {
+    var OriginalWorker = window.Worker;
+    window.Worker = function(url, opts) {
+      if (typeof url === 'string') url = rewriteUrl(url);
+      if (opts !== undefined) return new OriginalWorker(url, opts);
+      return new OriginalWorker(url);
+    };
+    window.Worker.prototype = OriginalWorker.prototype;
+  }
+  // Monkey-patch SharedWorker
+  if (window.SharedWorker) {
+    var OriginalSharedWorker = window.SharedWorker;
+    window.SharedWorker = function(url, opts) {
+      if (typeof url === 'string') url = rewriteUrl(url);
+      if (opts !== undefined) return new OriginalSharedWorker(url, opts);
+      return new OriginalSharedWorker(url);
+    };
+    window.SharedWorker.prototype = OriginalSharedWorker.prototype;
+  }
+  // Intercept dynamic import() via import map injection
+  // Since import() cannot be directly monkey-patched, we inject an importmap
+  // that remaps the origin to the proxy for module specifiers.
+  try {
+    var existingMap = document.querySelector('script[type="importmap"]');
+    if (!existingMap) {
+      var mapScript = document.createElement('script');
+      mapScript.type = 'importmap';
+      mapScript.textContent = JSON.stringify({
+        imports: {
+          ['https://' + ORIGIN + '/']: 'https://' + PROXY + '/'
+        },
+        scopes: {}
+      });
+      // importmap must be added before any module scripts
+      var firstScript = document.querySelector('script');
+      if (firstScript) {
+        firstScript.parentNode.insertBefore(mapScript, firstScript);
+      }
+    }
+  } catch(e) {}
+  // Monkey-patch CSSStyleSheet.insertRule to rewrite @import url() references
+  try {
+    var origInsertRule = CSSStyleSheet.prototype.insertRule;
+    CSSStyleSheet.prototype.insertRule = function(rule, index) {
+      if (typeof rule === 'string' && rule.indexOf(ORIGIN) !== -1) {
+        rule = rule.replace(ORIGIN_RE, 'https://' + PROXY);
+      }
+      return origInsertRule.call(this, rule, index);
+    };
+  } catch(e) {}
+  // Patch dynamic <link rel="stylesheet"> href to rewrite origin URLs
+  try {
+    var linkHrefDesc = Object.getOwnPropertyDescriptor(HTMLLinkElement.prototype, 'href');
+    if (linkHrefDesc && linkHrefDesc.set) {
+      Object.defineProperty(HTMLLinkElement.prototype, 'href', {
+        set: function(v) { linkHrefDesc.set.call(this, rewriteUrl(v)); },
+        get: function() { return linkHrefDesc.get.call(this); },
+        configurable: true
+      });
+    }
+  } catch(e) {}
+  })();
+</script>
+<script>
+(function(){
+  try {
+    if (window.__analytics_param_sync) return;
+    window.__analytics_param_sync = true;
+    var TRACKING_PARAMS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
+      'fbclid','gclid','dclid','gbraid','wbraid','msclkid','ttclid'];
+    var STORAGE_KEY = '__um_ss';
+    var SLUG = 'pesqdobomsite-0b8bd6';
+    var CHECKOUT_DOMAINS = ["hotmart.com","pay.hotmart.com","kiwify.com.br","pay.kiwify.com.br","eduzz.com","checkout.eduzz.com","sun.eduzz.com","monetizze.com.br","app.monetizze.com.br","perfectpay.com.br","pay.perfectpay.com.br","braip.com","yampi.com.br","checkout.yampi.com.br","app.yampi.com.br","shopify.com","lastlink.com","pay.lastlink.com","payt.com.br","cartpanda.com","checkout.cartpanda.com","pepper.com.br","greenn.com.br","hubla.com.br","pay.hubla.com","hub.la","doppus.com","guru.com.br","digitalmanager.guru","pagar.me","beta.checkout.pagar.me","kirvano.com","ticto.com.br","checkout.stripe.com","buy.stripe.com"];
+    // 1. Capture UTMs from current URL
+    function getUrlUtms() {
+      var params = {};
+      try {
+        var sp = new URLSearchParams(window.location.search);
+        for (var i = 0; i < TRACKING_PARAMS.length; i++) {
+          var k = TRACKING_PARAMS[i];
+          if (sp.has(k)) params[k] = sp.get(k);
+        }
+      } catch(_){}
+      return params;
+    }
+    // 2. Load from sessionStorage
+    function loadStored() {
+      try {
+        var raw = sessionStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch(_){ return {}; }
+    }
+    // 3. Save to sessionStorage
+    function saveStored(params) {
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(params)); } catch(_){}
+    }
+    // 4. Merge: URL params override stored
+    var stored = loadStored();
+    var fromUrl = getUrlUtms();
+    var merged = {};
+    for (var key in stored) { if (stored.hasOwnProperty(key)) merged[key] = stored[key]; }
+    for (var key in fromUrl) { if (fromUrl.hasOwnProperty(key)) merged[key] = fromUrl[key]; }
+    saveStored(merged);
+    // Expose merged UTMs globally so the checkout interceptor can access them
+    window.__um_merged = merged;
+    // Check if there are params to propagate
+    var hasParams = false;
+    for (var k in merged) { if (merged.hasOwnProperty(k)) { hasParams = true; break; } }
+    if (!hasParams) return;
+    // 5. Determine if a link should receive UTMs
+    var CHECKOUT_SUBDOMAIN_PREFIXES = ["pay.","checkout.","seguro.","secure.","payment.","pagar.","pagamento.","comprar.","order.","pedido.","carrinho.","cart.","compra.","comprasegura."];
+    function isCheckoutDomain(hostname) {
+      var h = hostname.toLowerCase();
+      for (var i = 0; i < CHECKOUT_DOMAINS.length; i++) {
+        if (h === CHECKOUT_DOMAINS[i] || h.endsWith('.' + CHECKOUT_DOMAINS[i])) return true;
+      }
+      // Check subdomain patterns (pay.*, checkout.*, etc.)
+      for (var j = 0; j < CHECKOUT_SUBDOMAIN_PREFIXES.length; j++) {
+        if (h.indexOf(CHECKOUT_SUBDOMAIN_PREFIXES[j]) !== -1) return true;
+      }
+      return false;
+    }
+    function isInternalLink(href) {
+      try {
+        var u = new URL(href, window.location.href);
+        // Same hostname
+        if (u.hostname === window.location.hostname) return true;
+        // Relative links (already resolved by URL constructor)
+        return false;
+      } catch(_){ return false; }
+    }
+    function shouldPropagate(anchor) {
+      var href = anchor.getAttribute('href');
+      if (!href) return false;
+      var h = href.trim();
+      if (!h || h === '#') return false;
+      if (/^(javascript:|mailto:|tel:)/i.test(h)) return false;
+      try {
+        var u = new URL(h, window.location.href);
+        if (isInternalLink(h)) return true;
+        if (isCheckoutDomain(u.hostname)) return true;
+      } catch(_){}
+      return false;
+    }
+    // 6. Append UTMs to a single anchor
+    function propagateToLink(anchor) {
+      var href = anchor.getAttribute('href');
+      if (!href) return;
+      try {
+        var u = new URL(href, window.location.href);
+        var changed = false;
+        for (var k in merged) {
+          if (merged.hasOwnProperty(k) && !u.searchParams.has(k)) {
+            u.searchParams.set(k, merged[k]);
+            changed = true;
+          }
+        }
+        if (changed) {
+          // For relative links, keep them relative
+          if (href.startsWith('./') || href.startsWith('../') || (href.startsWith('/') && !href.startsWith('//'))) {
+            anchor.setAttribute('href', u.pathname + u.search + u.hash);
+          } else {
+            anchor.setAttribute('href', u.toString());
+          }
+        }
+      } catch(_){}
+    }
+    // 7. Process all links on page
+    function processAllLinks() {
+      var links = document.querySelectorAll('a[href]');
+      for (var i = 0; i < links.length; i++) {
+        if (shouldPropagate(links[i])) propagateToLink(links[i]);
+      }
+    }
+    // Run on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', processAllLinks);
+    } else {
+      processAllLinks();
+    }
+    // 8. MutationObserver for dynamically added links
+    if (typeof MutationObserver !== 'undefined') {
+      var observer = new MutationObserver(function(mutations) {
+        for (var i = 0; i < mutations.length; i++) {
+          var added = mutations[i].addedNodes;
+          for (var j = 0; j < added.length; j++) {
+            var node = added[j];
+            if (node.nodeType !== 1) continue;
+            if (node.tagName === 'A' && shouldPropagate(node)) {
+              propagateToLink(node);
+            }
+            if (node.querySelectorAll) {
+              var innerLinks = node.querySelectorAll('a[href]');
+              for (var l = 0; l < innerLinks.length; l++) {
+                if (shouldPropagate(innerLinks[l])) propagateToLink(innerLinks[l]);
+              }
+            }
+          }
+        }
+      });
+      observer.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  } catch(_){}
+})();
+</script>
+<script>
+!function (w, d, t) {
+w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};var o=document.createElement("script");o.type="text/javascript",o.async=!0,o.src=i+"?sdkid="+e+"&lib="+t;var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)};
+ttq.load('DBBADTBC77U73JC3S8L0');
+ttq.page();
+}(window, document, 'ttq');
+</script>
+<script>window.__sys_pixels_fired=true;</script>
+<script>
+(function(){
+var SESSION_ID = "d93d2599-4d43-4be7-8622-4619617e3a3c";
+if(!window.__um_ck){window.__um_ck=1;
+var __um_ck_u="https://hwlevhfqsmyssdpktyhl.supabase.co/functions/v1/log-click";
+var __um_ck_o="9d293834-8374-4573-972c-0c839dbce1ab";
+var __um_ck_s=SESSION_ID;
+var __um_ck_t=0;
+document.addEventListener('click',function(ev){try{
+var now=Date.now();if(now-__um_ck_t<600)return;
+var n=ev.target,el=null,i=0;
+while(n&&n.nodeType===1&&i<6){var tg=(n.tagName||'').toLowerCase();
+if(tg==='a'&&n.getAttribute('href')){el=n;break;}
+if(tg==='button'||tg==='input'&&(n.type==='submit'||n.type==='button')){el=n;break;}
+if(n.getAttribute&&(n.getAttribute('role')==='button'||n.getAttribute('onclick')!==null)){el=n;break;}
+n=n.parentElement;i++;}
+if(!el)return;
+var href='';
+if((el.tagName||'').toLowerCase()==='a'){href=el.getAttribute('href')||'';
+if(!href||href.charAt(0)==='#'||href.slice(0,11).toLowerCase()==='javascript:')return;}
+__um_ck_t=now;
+var lb=(el.innerText||el.value||'').replace(/\s+/g,' ').trim().slice(0,120);
+var sid=(typeof __um_ck_s==='string'&&__um_ck_s.length===36)?__um_ck_s:null;
+var pl=JSON.stringify({offer_id:__um_ck_o,session_id:sid,href:href.slice(0,500),label:lb,page_path:location.pathname.slice(0,500),domain:location.hostname});
+if(navigator.sendBeacon){navigator.sendBeacon(__um_ck_u,new Blob([pl],{type:'text/plain;charset=UTF-8'}));}
+else{fetch(__um_ck_u,{method:'POST',body:pl,keepalive:true}).catch(function(){});}
+}catch(_){}} ,true);
+}
+})();
+</script>
+<script>
+(function(){
+  if (window.__cdn_checkout_handler) return;
+  window.__cdn_checkout_handler = true;
+  var OFFER_SLUG = "pesqdobomsite-0b8bd6";
+  var MAPPINGS = [{"o":"https://pay.segurobrcoo.site/","r":"/checkout/"}];
+  var CHECKOUT_DOMAINS = ["hotmart.com","pay.hotmart.com","kiwify.com.br","pay.kiwify.com.br","eduzz.com","checkout.eduzz.com","sun.eduzz.com","monetizze.com.br","app.monetizze.com.br","perfectpay.com.br","pay.perfectpay.com.br","braip.com","yampi.com.br","checkout.yampi.com.br","app.yampi.com.br","shopify.com","lastlink.com","pay.lastlink.com","payt.com.br","cartpanda.com","checkout.cartpanda.com","pepper.com.br","greenn.com.br","hubla.com.br","pay.hubla.com","hub.la","doppus.com","guru.com.br","digitalmanager.guru","pagar.me","beta.checkout.pagar.me","kirvano.com","ticto.com.br","checkout.stripe.com","buy.stripe.com"].concat(["pay.segurobrcoo.site"]);
+  var CHECKOUT_SUBDOMAIN_PREFIXES = ["pay.","checkout.","seguro.","secure.","payment.","pagar.","pagamento.","comprar.","order.","pedido.","carrinho.","cart.","compra.","comprasegura."];
+  function isCheckoutUrl(url) {
+    try {
+      var u = new URL(url, window.location.href);
+      var h = u.hostname.toLowerCase();
+      // Check exact/substring match against known domains
+      for (var i = 0; i < CHECKOUT_DOMAINS.length; i++) {
+        if (h.indexOf(CHECKOUT_DOMAINS[i]) !== -1 || u.href.indexOf(CHECKOUT_DOMAINS[i]) !== -1) return true;
+      }
+      // Check subdomain patterns (pay.*, checkout.*, etc.)
+      for (var j = 0; j < CHECKOUT_SUBDOMAIN_PREFIXES.length; j++) {
+        if (h.indexOf(CHECKOUT_SUBDOMAIN_PREFIXES[j]) !== -1) return true;
+      }
+      // Checkout-like paths (/compra, /pagamento, /order...) SÓ contam pra URL
+      // EXTERNA (outro domínio). Em same-origin, /compra-segura, /order-bump,
+      // /pagamento são passos INTERNOS do funil — antes viravam "checkout" e a nav
+      // interna era sequestrada pro MAPPINGS[0].
+      if (h !== (window.location.hostname || '').toLowerCase()) {
+        var pathLower = (u.pathname || '').toLowerCase();
+        if (pathLower.includes('/checkout') || pathLower.includes('/pagamento') || pathLower.includes('/compra') || pathLower.includes('/payment') || pathLower.includes('/pay') || pathLower.includes('/order')) return true;
+      }
+    } catch(e) {}
+    return false;
+  }
+  // Auto-discovery removed – only Firecrawl deep-funnel-scan populates discovered_checkouts
+  // Append UTM params from sessionStorage + current URL to a destination URL
+  var TRACKING_PARAMS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id',
+    'fbclid','gclid','dclid','gbraid','wbraid','msclkid','ttclid'];
+  function getStoredUtms() {
+    // First try the global merged object set by UTM propagation script
+    if (window.__um_merged) return window.__um_merged;
+    // Fallback: read from sessionStorage
+    try {
+      var raw = sessionStorage.getItem('__um_ss');
+      return raw ? JSON.parse(raw) : {};
+    } catch(_){ return {}; }
+  }
+  function appendUtmsToUrl(targetUrl) {
+    try {
+      var utms = getStoredUtms();
+      // Also capture from current page URL (in case UTM script hasn't run yet)
+      var sp = new URLSearchParams(window.location.search);
+      for (var i = 0; i < TRACKING_PARAMS.length; i++) {
+        var k = TRACKING_PARAMS[i];
+        if (sp.has(k) && !utms[k]) utms[k] = sp.get(k);
+      }
+      var hasUtms = false;
+      for (var k in utms) { if (utms.hasOwnProperty(k)) { hasUtms = true; break; } }
+      if (!hasUtms) return targetUrl;
+      var u = new URL(targetUrl);
+      for (var k in utms) {
+        if (utms.hasOwnProperty(k) && !u.searchParams.has(k)) {
+          u.searchParams.set(k, utms[k]);
+        }
+      }
+      return u.toString();
+    } catch(_) { return targetUrl; }
+  }
+  function rewriteUrl(url) {
+    if (!url) return url;
+    var replacementUrl = null;
+    for (var i = 0; i < MAPPINGS.length; i++) {
+      var m = MAPPINGS[i];
+      if (url === m.o || url.indexOf(m.o) !== -1) {
+        replacementUrl = m.r;
+        break;
+      }
+    }
+    // Fallback pra checkout não-mapeado: SÓ usa o default se for catch-all manual
+    // (o==='*') OU se há exatamente 1 mapping (produto único). Com VÁRIOS mappings
+    // (order-bump/upsell/downsell), NÃO chuta o primeiro — mandava o cliente do
+    // produto B pro checkout do produto A. Sem match explícito, deixa passar.
+    if (!replacementUrl && isCheckoutUrl(url) && MAPPINGS.length > 0) {
+      var isManualCatchAll = (MAPPINGS[0].o === '*');
+      if (isManualCatchAll || MAPPINGS.length === 1) {
+        replacementUrl = MAPPINGS[0].r;
+      } else {
+        }
+    }
+    if (replacementUrl) {
+      // Append UTM parameters to the replacement URL
+      return appendUtmsToUrl(replacementUrl);
+    }
+    return url;
+  }
+  function applyRewritesToDom(root) {
+    var scope = root && root.querySelectorAll ? root : document;
+    var links = scope.querySelectorAll ? scope.querySelectorAll('a[href]') : [];
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href');
+      if (!href || !isCheckoutUrl(href)) continue;
+      var rewrittenHref = rewriteUrl(href);
+      if (rewrittenHref !== href) {
+        links[i].setAttribute('href', rewrittenHref);
+        links[i].dataset.arktrixRewritten = '1';
+      }
+    }
+    var forms = scope.querySelectorAll ? scope.querySelectorAll('form[action]') : [];
+    for (var j = 0; j < forms.length; j++) {
+      var action = forms[j].getAttribute('action');
+      if (!action || !isCheckoutUrl(action)) continue;
+      var rewrittenAction = rewriteUrl(action);
+      if (rewrittenAction !== action) {
+        forms[j].setAttribute('action', rewrittenAction);
+      }
+    }
+    var dataHrefNodes = scope.querySelectorAll ? scope.querySelectorAll('[data-href]') : [];
+    for (var k = 0; k < dataHrefNodes.length; k++) {
+      var dataHref = dataHrefNodes[k].getAttribute('data-href');
+      if (!dataHref || !isCheckoutUrl(dataHref)) continue;
+      var rewrittenDataHref = rewriteUrl(dataHref);
+      if (rewrittenDataHref !== dataHref) {
+        dataHrefNodes[k].setAttribute('data-href', rewrittenDataHref);
+      }
+    }
+  }
+  // Rewrite links already present in initial HTML (before user interaction)
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function(){ applyRewritesToDom(document); }, { once: true });
+  } else {
+    applyRewritesToDom(document);
+  }
+  // Intercept window.open
+  var origOpen = window.open;
+  window.open = function(url) {
+    if (url && isCheckoutUrl(url)) {
+      var rewritten = rewriteUrl(url);
+      if (rewritten !== url) { arguments[0] = rewritten; }
+    }
+    return origOpen.apply(this, arguments);
+  };
+  // Intercept location.assign and location.replace
+  try {
+    var origAssign = window.location.assign.bind(window.location);
+    window.location.assign = function(url) {
+      if (url && isCheckoutUrl(url)) { url = rewriteUrl(url); }
+      return origAssign(url);
+    };
+    var origReplace = window.location.replace.bind(window.location);
+    window.location.replace = function(url) {
+      if (url && isCheckoutUrl(url)) { url = rewriteUrl(url); }
+      return origReplace(url);
+    };
+  } catch(e) {}
+  // Intercept location.href setter on Location.prototype (most reliable cross-browser)
+  // Patching window.location instance directly fails silently in many browsers
+  // because window.location is a special non-configurable host object.
+  try {
+    var _origHrefDesc = Object.getOwnPropertyDescriptor(Location.prototype, 'href');
+    if (_origHrefDesc && _origHrefDesc.set) {
+      var _origHrefSet = _origHrefDesc.set;
+      var _origHrefGet = _origHrefDesc.get;
+      Object.defineProperty(Location.prototype, 'href', {
+        set: function(v) {
+          if (v && typeof v === 'string' && isCheckoutUrl(v)) {
+            var rw = rewriteUrl(v);
+            if (rw !== v) {
+              _origHrefSet.call(this, rw);
+              return;
+            }
+          }
+          _origHrefSet.call(this, v);
+        },
+        get: function() { return _origHrefGet.call(this); },
+        configurable: true
+      });
+    }
+  } catch(e) {}
+  // Also intercept window.location = 'url' assignment (different from .href setter)
+  // This catches code like: window.location = 'https://checkout.perfectpay.com.br/...'
+  try {
+    var _locDesc = Object.getOwnPropertyDescriptor(window, 'location');
+    if (_locDesc && _locDesc.set) {
+      var _origLocSet = _locDesc.set;
+      var _origLocGet = _locDesc.get;
+      Object.defineProperty(window, 'location', {
+        set: function(v) {
+          if (v && typeof v === 'string' && isCheckoutUrl(v)) {
+            var rw = rewriteUrl(v);
+            if (rw !== v) { _origLocSet.call(this, rw); return; }
+          }
+          _origLocSet.call(this, v);
+        },
+        get: function() { return _origLocGet.call(this); },
+        configurable: true
+      });
+    }
+  } catch(e) {}
+  // Navigation API (Chrome 102+, Edge 102+): most reliable way to intercept
+  // programmatic navigations like window.location.href = 'url' when
+  // Location.prototype.href is non-configurable (which is common in modern browsers).
+  try {
+    if (window.navigation && typeof window.navigation.addEventListener === 'function') {
+      window.navigation.addEventListener('navigate', function(ev) {
+        if (!ev || !ev.destination || !ev.destination.url) return;
+        var destUrl = ev.destination.url;
+        if (isCheckoutUrl(destUrl)) {
+          var rw = rewriteUrl(destUrl);
+          if (rw !== destUrl) {
+            ev.preventDefault();
+            window.location.replace(rw);
+          }
+        }
+      });
+    }
+  } catch(e) {}
+  // Intercept clicks on ANY element (not just <a> tags) — React SPAs use <button onClick>
+  // that triggers window.location.href = url. We can't always patch the setter, so we also
+  // intercept clicks on buttons/CTA elements and check navigation in a microtask.
+  document.addEventListener('click', function(e) {
+    // First: standard <a> tag interception
+    var el = e.target;
+    var anchor = el;
+    while (anchor && anchor.tagName !== 'A') anchor = anchor.parentElement;
+    if (anchor && anchor.href && isCheckoutUrl(anchor.href)) {
+      var rewritten = rewriteUrl(anchor.href);
+      if (rewritten !== anchor.href) {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = rewritten;
+        return;
+      }
+    }
+  }, true);
+  // Intercept form submissions to checkout domains
+  document.addEventListener('submit', function(e) {
+    var form = e.target;
+    if (form && form.action && isCheckoutUrl(form.action)) {
+      var rewritten = rewriteUrl(form.action);
+      if (rewritten !== form.action) {
+        e.preventDefault();
+        window.location.href = rewritten;
+      }
+    }
+  }, true);
+  // MutationObserver: rewrite checkout hrefs as they appear in the DOM
+  var obs = new MutationObserver(function(muts) {
+    for (var i = 0; i < muts.length; i++) {
+      var nodes = muts[i].addedNodes;
+      for (var j = 0; j < nodes.length; j++) {
+        var node = nodes[j];
+        if (node.nodeType !== 1) continue;
+        applyRewritesToDom(node);
+        // Also check the node itself when it's an anchor/form element
+        if (node.tagName === 'A' && node.getAttribute('href')) {
+          var nodeHref = node.getAttribute('href');
+          if (isCheckoutUrl(nodeHref)) {
+            var rw = rewriteUrl(nodeHref);
+            if (rw !== nodeHref) {
+              node.setAttribute('href', rw);
+              node.dataset.arktrixRewritten = '1';
+            }
+          }
+        }
+        if (node.tagName === 'FORM' && node.getAttribute('action')) {
+          var nodeAction = node.getAttribute('action');
+          if (isCheckoutUrl(nodeAction)) {
+            var rwAction = rewriteUrl(nodeAction);
+            if (rwAction !== nodeAction) {
+              node.setAttribute('action', rwAction);
+            }
+          }
+        }
+      }
+    }
+  });
+  obs.observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>
+<script>(function(){try{var p=window.parent;if(p===window)return;function r(){p.postMessage({t:'sys-nav',u:location.href},'*')}r();window.addEventListener('popstate',r);var _ps=history.pushState;history.pushState=function(){_ps.apply(this,arguments);r()};var _rs=history.replaceState;history.replaceState=function(){_rs.apply(this,arguments);r()}}catch(e){}})()</script>
+</body></html>
