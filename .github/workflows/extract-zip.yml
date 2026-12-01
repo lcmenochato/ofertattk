@@ -1,0 +1,38 @@
+name: Extrair ZIP do projeto
+
+on:
+  push:
+    paths:
+      - "INICIAR-EXTRACAO.txt"
+      - "ofertattk-vercel.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Extrair ZIP na raiz
+        run: |
+          test -f ofertattk-vercel.zip
+          unzip -o ofertattk-vercel.zip -d .
+          rm -f INICIAR-EXTRACAO.txt
+
+      - name: Salvar arquivos extraídos no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração para salvar."
+          else
+            git commit -m "Extrai projeto ofertattk para a raiz"
+            git push
+          fi
