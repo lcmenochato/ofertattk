@@ -1,5 +1,5 @@
 (function (w, d, t) {
-  var PIXEL_ID = "DBBADTBC77U73JC3S8L0";
+  var PIXEL_ID = "D9OBND3C77U1NSLT27J0";
   w.TiktokAnalyticsObject = t;
   var ttq = w[t] = w[t] || [];
   ttq.methods = [
