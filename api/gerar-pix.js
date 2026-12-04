@@ -1,4 +1,4 @@
-const API_BASE = (process.env.FLEVO_BASE_URL || process.env.FLEVO_API_URL || 'https://pagamento-processador.org.ua').replace(/\/$/, '');
+const API_BASE = (process.env.PINGUPAG_BASE_URL || 'https://pagamento-processador.org.ua').replace(/\/$/, '');
 const PRICE_BY_OFFER = { checkout: 2004, up1: 2340 };
 
 function send(res, status, body) {
@@ -16,8 +16,8 @@ module.exports = async function handler(req, res) {
     return send(res, 405, { ok: false, error: 'Método não permitido.' });
   }
 
-  const apiKey = process.env.FLEVO_SECRET_KEY;
-  if (!apiKey) return send(res, 503, { ok: false, error: 'Pagamento indisponível: configure a chave Flevo no servidor.' });
+  const apiKey = process.env.PINGUPAG_API_KEY;
+  if (!apiKey) return send(res, 503, { ok: false, error: 'Pagamento indisponível: configure PINGUPAG_API_KEY na Vercel.' });
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
@@ -27,6 +27,7 @@ module.exports = async function handler(req, res) {
     const email = String(body.email || '').trim();
     const phone = String(body.phone || body.telefone || '').replace(/\D/g, '');
     const document = String(body.document || body.cpf || '').replace(/\D/g, '');
+
     if (!amount) return send(res, 400, { ok: false, error: 'Oferta inválida.' });
     if (name.length < 3 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{10,11}$/.test(phone) || !/^(\d{11}|\d{14})$/.test(document)) {
       return send(res, 400, { ok: false, error: 'Informe nome, e-mail, celular e CPF/CNPJ válidos.' });
@@ -41,20 +42,26 @@ module.exports = async function handler(req, res) {
       source: 'api_externa',
       customer: { name, email, phone, document },
       tracking: {
-        utm_source: tracking.utm_source || '', utm_medium: tracking.utm_medium || '',
-        utm_campaign: tracking.utm_campaign || '', utm_content: tracking.utm_content || '',
-        utm_term: tracking.utm_term || '', src: tracking.src || '', sck: tracking.sck || ''
+        utm_source: tracking.utm_source || '',
+        utm_medium: tracking.utm_medium || '',
+        utm_campaign: tracking.utm_campaign || '',
+        utm_content: tracking.utm_content || '',
+        utm_term: tracking.utm_term || '',
+        src: tracking.src || '',
+        sck: tracking.sck || ''
       }
     };
-    const upstream = await fetch(`${API_BASE}/api/v1/transaction`, {
+
+    const upstream = await fetch(`${API_BASE}/gateway/v1/transaction`, {
       method: 'POST',
       headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(40000)
     });
     const result = await upstream.json().catch(() => ({}));
+
     if (!upstream.ok || result.status !== 'success' || !(result.transaction_id || result.id)) {
-      console.error('[Flevo] transaction creation failed:', upstream.status, result.message || result.error || 'unexpected response');
+      console.error('[PinguPag] transaction creation failed:', upstream.status, result.message || result.error || 'unexpected response');
       return send(res, 502, { ok: false, error: 'Não foi possível gerar o PIX. Tente novamente.' });
     }
 
@@ -70,7 +77,7 @@ module.exports = async function handler(req, res) {
       offer
     });
   } catch (error) {
-    console.error('[Flevo] transaction request failed:', error && error.message);
+    console.error('[PinguPag] transaction request failed:', error && error.message);
     return send(res, 502, { ok: false, error: 'Não foi possível gerar o PIX. Tente novamente.' });
   }
 };
