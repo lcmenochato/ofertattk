@@ -1,5 +1,13 @@
 const crypto = require("crypto");
 
+async function getRawBody(req) {
+  if (Buffer.isBuffer(req.body)) return req.body;
+  if (typeof req.body === "string") return Buffer.from(req.body);
+  const chunks = [];
+  for await (const chunk of req) chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  return Buffer.concat(chunks);
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -11,16 +19,8 @@ module.exports = async function handler(req, res) {
     return res.status(500).json({ error: "Webhook TrustPag não configurado." });
   }
 
-  let rawBody;
   try {
-    if (Buffer.isBuffer(req.body)) {
-      rawBody = req.body;
-    } else if (typeof req.body === "string") {
-      rawBody = Buffer.from(req.body);
-    } else {
-      return res.status(400).json({ error: "Corpo bruto do webhook indisponível." });
-    }
-
+    const rawBody = await getRawBody(req);
     const signatureHeader = req.headers["x-webhook-signature"];
     if (typeof signatureHeader !== "string") {
       return res.status(401).json({ error: "Assinatura ausente." });
@@ -60,8 +60,8 @@ module.exports = async function handler(req, res) {
       status: event.data && event.data.status
     });
 
-    // A confirmação do pedido deve ser persistida no armazenamento do checkout.
-    // Este endpoint valida o evento, mas não altera pedidos sem a integração com esse armazenamento.
+    // A confirmação do pedido precisa ser persistida no armazenamento do checkout.
+    // Este endpoint valida a assinatura, mas não altera pedidos sem essa integração.
     return res.status(200).json({ received: true });
   } catch {
     return res.status(400).json({ error: "Webhook inválido." });
